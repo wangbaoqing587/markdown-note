@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply m-0 antialiased;
+  }
+}
+
+@layer components {
+  .markdown-preview {
+    @apply text-gray-800 dark:text-gray-200;
+  }
+
+  .markdown-preview input[type='checkbox'] {
+    @apply mr-2 accent-blue-600;
+  }
+
+  .markdown-preview li:has(> input[type='checkbox']) {
+    @apply -ml-6 list-none;
+  }
+}
